@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths: ["flight-logs/**"]
   workflow_dispatch:
+    inputs:
+      log_path:
+        description: "Path to a .ulg file or folder to analyze"
+        required: false
+        default: "flight-logs/baseline_clean_offboard.ulg"
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check if tagged baseline exists
         id: baseline
@@ -31,7 +38,7 @@ jobs:
         id: fa
         uses: Loopie-labs/flightassistant-action@v2
         with:
-          path: flight-logs
+          path: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.log_path || 'flight-logs/baseline_clean_offboard.ulg') || 'flight-logs' }}
           api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
           changed-only: ${{ github.event_name != 'workflow_dispatch' }}
           fail-on: none

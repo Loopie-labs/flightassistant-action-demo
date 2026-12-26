@@ -15,7 +15,13 @@ Live showcase repository demonstrating [`Loopie-labs/flightassistant-action`](ht
 
 ## Setup (Before Making Public)
 
-1. Merge PR #3 in `Loopie-labs/flightassistant-action` and update the `v2` tag so `Loopie-labs/flightassistant-action/fleet@v2` and `eval-json-path` are published on `@v2`.
+1. Merge [PR #3](https://github.com/Loopie-labs/flightassistant-action/pull/3) in `Loopie-labs/flightassistant-action`, tag `v2.2.0`, and move the `v2` tag so `@v2` includes `waivers-file`, `promote-baseline`, `eval-json-path`, and `/fleet`:
+   ```bash
+   git checkout main && git pull
+   git tag -a v2.2.0 -m "v2.2.0: eval-json-path and fleet drift sub-action"
+   git tag -fa v2 -m "Move v2 to v2.2.0"
+   git push origin v2.2.0 && git push --force origin v2
+   ```
 2. Add repository secrets in **Settings → Secrets and variables → Actions**:
    - `FLIGHTASSISTANT_API_KEY` — API key for a dedicated demo account (Team plan if showcasing `fleet-drift-digest.yml`).
    - `FLIGHTASSISTANT_WEBHOOK_URL` *(optional)* — Slack or Discord webhook for the fleet digest demo.

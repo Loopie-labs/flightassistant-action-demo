@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: promote-baseline
+  cancel-in-progress: false
+
 jobs:
   promote:
     runs-on: ubuntu-latest
@@ -33,6 +37,8 @@ jobs:
           label: baseline-${{ github.event.inputs.tag || 'main/x500' }}
 
       - name: Commit updated baselines.json
+        env:
+          BASELINE_TAG: ${{ github.event.inputs.tag || 'main/x500' }}
         run: |
           if git diff --quiet .flightassistant/baselines.json 2>/dev/null && [[ -z "$(git status --porcelain .flightassistant/baselines.json)" ]]; then
             echo "No baseline change."
@@ -41,5 +47,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .flightassistant/baselines.json
-          git commit -m "chore: update FlightAssistant baseline (${{ github.event.inputs.tag || 'main/x500' }})"
+          git commit -s -m "chore: update FlightAssistant baseline (${BASELINE_TAG})"
           git push
