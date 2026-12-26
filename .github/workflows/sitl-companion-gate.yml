@@ -1,0 +1,37 @@
+name: SITL dual-log (ULog + ROS 2 MCAP) gate
+
+on:
+  pull_request:
+    paths: ["sitl-logs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  sitl-companion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Analyze PX4 ULog + ROS 2 MCAP companion log
+        id: fa
+        uses: Loopie-labs/flightassistant-action@v2
+        with:
+          path: sitl-logs/xrce_dds_clean.ulg
+          companion: sitl-logs/xrce_dds_companion.mcap
+          api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
+          fail-on: none
+          fail-if: "critical>=1, high>=1"
+          label: sitl-companion@${{ github.sha }}
+
+      - name: Archive SITL evaluation evidence
+        if: always() && steps.fa.outputs.report-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: flightassistant-sitl-evidence
+          path: |
+            ${{ steps.fa.outputs.report-path }}
+            ${{ steps.fa.outputs.eval-json-path }}
+          if-no-files-found: ignore

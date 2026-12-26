@@ -1,0 +1,8 @@
+[
+  {
+    "pattern": "vibration.expected_bench_*",
+    "expires": "2027-06-30",
+    "issue": "#1",
+    "reason": "Bench test stand resonance; tracked for new vibration-damping mounts"
+  }
+]

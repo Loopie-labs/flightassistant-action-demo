@@ -1,0 +1,46 @@
+name: Weekly fleet drift digest
+
+on:
+  schedule:
+    # Mondays at 14:00 UTC (09:00 US Central)
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      min_level:
+        description: "Minimum alert level (all | watch | alert)"
+        required: false
+        default: "watch"
+      fail_on:
+        description: "Fail job on level (none | watch | alert)"
+        required: false
+        default: "none"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  fleet-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluate fleet drift & sync GitHub issues
+        id: fleet
+        uses: Loopie-labs/flightassistant-action/fleet@v2
+        with:
+          api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
+          min-level: ${{ github.event.inputs.min_level || 'watch' }}
+          fail-on: ${{ github.event.inputs.fail_on || 'none' }}
+          webhook-url: ${{ secrets.FLIGHTASSISTANT_WEBHOOK_URL }}
+          notify-on: watch
+          open-issue: "true"
+          issue-labels: fleet-drift
+
+      - name: Archive fleet digest artifact
+        if: always() && steps.fleet.outputs.report-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: flightassistant-fleet-digest
+          path: |
+            ${{ steps.fleet.outputs.report-path }}
+            ${{ steps.fleet.outputs.digest-json-path }}
+          if-no-files-found: ignore

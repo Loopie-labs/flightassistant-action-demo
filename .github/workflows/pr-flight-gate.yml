@@ -1,0 +1,52 @@
+name: PR flight log gate
+
+on:
+  pull_request:
+    paths: ["flight-logs/**", ".flightassistant/**"]
+  push:
+    branches: [main]
+    paths: ["flight-logs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  flight-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if tagged baseline exists
+        id: baseline
+        run: |
+          if [[ -f .flightassistant/baselines.json ]]; then
+            echo "compare_with=tag:main/x500" >> "$GITHUB_OUTPUT"
+          else
+            echo "compare_with=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Analyze changed flight logs
+        id: fa
+        uses: Loopie-labs/flightassistant-action@v2
+        with:
+          path: flight-logs
+          api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
+          changed-only: ${{ github.event_name != 'workflow_dispatch' }}
+          fail-on: none
+          fail-if: "critical>=1, high>=1"
+          waivers-file: .flightassistant/waivers.json
+          baseline-file: .flightassistant/baselines.json
+          compare-with: ${{ steps.baseline.outputs.compare_with }}
+          label: ${{ github.ref_name }}@${{ github.sha }}
+
+      - name: Archive CI gate evidence
+        if: always() && steps.fa.outputs.skipped != 'true' && steps.fa.outputs.report-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: flightassistant-gate-evidence
+          path: |
+            ${{ steps.fa.outputs.report-path }}
+            ${{ steps.fa.outputs.eval-json-path }}
+          if-no-files-found: ignore

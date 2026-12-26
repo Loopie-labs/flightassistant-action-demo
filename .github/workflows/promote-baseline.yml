@@ -1,0 +1,45 @@
+name: Promote baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      log_path:
+        description: "Path to the passing .ulg flight log to promote"
+        required: false
+        default: "flight-logs/baseline_clean_offboard.ulg"
+      tag:
+        description: "Baseline tag name"
+        required: false
+        default: "main/x500"
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Analyze and promote passing flight as baseline
+        uses: Loopie-labs/flightassistant-action@v2
+        with:
+          path: ${{ github.event.inputs.log_path || 'flight-logs/baseline_clean_offboard.ulg' }}
+          api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
+          fail-on: high
+          baseline-file: .flightassistant/baselines.json
+          promote-baseline: ${{ github.event.inputs.tag || 'main/x500' }}
+          comment-on-pr: "false"
+          label: baseline-${{ github.event.inputs.tag || 'main/x500' }}
+
+      - name: Commit updated baselines.json
+        run: |
+          if git diff --quiet .flightassistant/baselines.json 2>/dev/null && [[ -z "$(git status --porcelain .flightassistant/baselines.json)" ]]; then
+            echo "No baseline change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .flightassistant/baselines.json
+          git commit -m "chore: update FlightAssistant baseline (${{ github.event.inputs.tag || 'main/x500' }})"
+          git push
