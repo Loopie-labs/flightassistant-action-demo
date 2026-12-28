@@ -16,6 +16,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  security-events: write
 
 jobs:
   flight-gate:
@@ -44,10 +45,18 @@ jobs:
           fail-on: none
           fail-if: "critical>=1, high>=1"
           require-checks: "estimator,vibration,propulsion"
+          sarif: "true"
           waivers-file: .flightassistant/waivers.json
           baseline-file: .flightassistant/baselines.json
           compare-with: ${{ steps.baseline.outputs.compare_with }}
           label: ${{ github.ref_name }}@${{ github.sha }}
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && steps.fa.outputs.skipped != 'true' && steps.fa.outputs.sarif-path != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.fa.outputs.sarif-path }}
 
       - name: Archive CI gate evidence
         if: always() && steps.fa.outputs.skipped != 'true' && steps.fa.outputs.report-path != ''
@@ -57,4 +66,5 @@ jobs:
           path: |
             ${{ steps.fa.outputs.report-path }}
             ${{ steps.fa.outputs.eval-json-path }}
+            ${{ steps.fa.outputs.sarif-path }}
           if-no-files-found: ignore
