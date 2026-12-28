@@ -1,0 +1,45 @@
+name: Verify a fix
+
+on:
+  workflow_dispatch:
+    inputs:
+      log_path:
+        description: "Path to the post-fix .ulg flight log"
+        required: true
+        default: "flight-logs/baseline_clean_offboard.ulg"
+      verdict_flight_id:
+        description: "Flight ID of the earlier incident whose verdict is being verified"
+        required: true
+      vehicle:
+        description: "Optional vehicle name or ID to tag this verification flight"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify fix against earlier verdict
+        id: verify
+        uses: Loopie-labs/flightassistant-action/verify@v2
+        with:
+          path: ${{ github.event.inputs.log_path }}
+          verdict-flight-id: ${{ github.event.inputs.verdict_flight_id }}
+          vehicle: ${{ github.event.inputs.vehicle }}
+          api-key: ${{ secrets.FLIGHTASSISTANT_API_KEY }}
+          label: verify@${{ github.sha }}
+
+      - name: Archive verification report
+        if: always() && steps.verify.outputs.report-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: flightassistant-verify-evidence
+          path: |
+            ${{ steps.verify.outputs.report-path }}
+            ${{ steps.verify.outputs.result-json-path }}
+          if-no-files-found: ignore

@@ -13,8 +13,9 @@ Working examples of [`Loopie-labs/flightassistant-action`](https://github.com/Lo
 
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
-| [PR flight gate](.github/workflows/pr-flight-gate.yml) | Pull requests and pushes to `main` that change `flight-logs/` | Checks the new logs, fails on a high or critical finding, applies [waivers](.flightassistant/waivers.json), compares with the baseline and comments on the pull request |
+| [PR flight gate](.github/workflows/pr-flight-gate.yml) | Pull requests and pushes to `main` that change `flight-logs/` | Checks the new logs, enforces required telemetry coverage (`require-checks`), fails on a high or critical finding, applies [waivers](.flightassistant/waivers.json), compares with the baseline and comments on the pull request |
 | [SITL dual-log gate](.github/workflows/sitl-companion-gate.yml) | Pull requests that change `sitl-logs/`, or by hand | Checks a PX4 log together with its ROS 2 MCAP companion log |
+| [Verify a fix](.github/workflows/verify-fix.yml) | By hand | Verifies that a post-fix flight log resolves a confirmed verdict recorded on an earlier incident (`/verify@v2`) |
 | [Promote baseline](.github/workflows/promote-baseline.yml) | By hand | Saves a clean flight as the `main/x500` baseline |
 | [Fleet drift digest](.github/workflows/fleet-drift-digest.yml) | Mondays at 14:00 UTC, or by hand | Checks every vehicle for drift and keeps one issue for each drifting one |
 

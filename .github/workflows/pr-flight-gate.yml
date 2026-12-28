@@ -43,6 +43,7 @@ jobs:
           changed-only: ${{ github.event_name != 'workflow_dispatch' }}
           fail-on: none
           fail-if: "critical>=1, high>=1"
+          require-checks: "estimator,vibration,propulsion"
           waivers-file: .flightassistant/waivers.json
           baseline-file: .flightassistant/baselines.json
           compare-with: ${{ steps.baseline.outputs.compare_with }}
