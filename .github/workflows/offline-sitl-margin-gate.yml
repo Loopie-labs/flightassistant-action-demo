@@ -1,0 +1,40 @@
+name: Offline SITL & 5-Margin HealthEnvelope Gate
+
+on:
+  pull_request:
+    paths:
+      - "sitl-logs/**"
+      - ".github/workflows/offline-sitl-margin-gate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  offline-sitl-gate:
+    name: Zero-upload 5-margin SITL gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run offline PX4 + MCAP SITL & 5-margin HealthEnvelope gate
+        id: gate
+        uses: Loopie-labs/flightassistant-action/sitl-gate@main
+        with:
+          ulog: sitl-logs/xrce_dds_clean.ulg
+          bag: sitl-logs/xrce_dds_companion.mcap
+          baseline: sitl-logs/baseline_gate.json
+          min-health-margin: "0.35"
+          max-margin-drop: "0.05"
+          comment-on-pr: "true"
+
+      - name: Archive offline gate report
+        if: always() && steps.gate.outputs.report-json-path != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-sitl-gate-report
+          path: |
+            ${{ steps.gate.outputs.report-json-path }}
+            ${{ steps.gate.outputs.summary-md-path }}
+          if-no-files-found: ignore
