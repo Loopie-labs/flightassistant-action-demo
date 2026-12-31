@@ -1,0 +1,470 @@
+{
+  "schema_version": "1.0",
+  "analyzer_version": "2026.12.30",
+  "passed": true,
+  "status": "pass",
+  "exit_code": 0,
+  "session_dir": "/private/tmp/demo_sitl_sess",
+  "metadata": {
+    "schema_version": "1.0",
+    "analyzer_version": "2026.12.30",
+    "autonomy_commit": null,
+    "ros_distro": null,
+    "stack_profile": "px4_xrce_dds",
+    "detected_profiles": [
+      {
+        "id": "px4_xrce_dds",
+        "label": "PX4 uXRCE-DDS (px4_msgs)",
+        "protocol": "dds",
+        "topic_count": 3,
+        "matched_topics": [
+          "/fmu/in/offboard_control_mode",
+          "/fmu/in/trajectory_setpoint",
+          "/fmu/out/vehicle_local_position"
+        ]
+      }
+    ],
+    "tier": 2,
+    "px4_version": "v1.16.0",
+    "vehicle_kind": "multicopter",
+    "is_simulation": true,
+    "clock_sync": {
+      "method": "timesync_status",
+      "offset_us": 1796609913601618,
+      "uncertainty_ms": 24.0,
+      "matched": 41,
+      "drift_ppm": 8341.719,
+      "source_protocol": "mavlink",
+      "clock_domain": "companion_wall_px4_boot"
+    }
+  },
+  "stack_profile": "px4_xrce_dds",
+  "detected_profiles": [
+    {
+      "id": "px4_xrce_dds",
+      "label": "PX4 uXRCE-DDS (px4_msgs)",
+      "protocol": "dds",
+      "topic_count": 3,
+      "matched_topics": [
+        "/fmu/in/offboard_control_mode",
+        "/fmu/in/trajectory_setpoint",
+        "/fmu/out/vehicle_local_position"
+      ]
+    }
+  ],
+  "tier": 2,
+  "verdict": {
+    "origin": "none",
+    "confidence": "high",
+    "tier": 2,
+    "first_divergence_t_s": null,
+    "evidence": [],
+    "contributing": [],
+    "ruled_out": [
+      "autonomy_side",
+      "link",
+      "px4_vehicle"
+    ],
+    "not_evaluated": [],
+    "rosout_context": []
+  },
+  "sync": {
+    "method": "timesync_status",
+    "offset_us": 1796609913601618,
+    "uncertainty_ms": 24.0,
+    "matched": 41,
+    "drift_ppm": 8341.719,
+    "source_protocol": "mavlink",
+    "clock_domain": "companion_wall_px4_boot"
+  },
+  "metrics": {
+    "offboard_rate_p5_hz": 10.0,
+    "planner_feasibility_violations": 0.0,
+    "pos_err_p95_m": 1.135,
+    "control_shortfall_s": 0
+  },
+  "metrics_not_evaluated": {
+    "vio_latency_ms_p95": "External vision latency timestamps are not logged",
+    "vio_dropout_count": "External vision interface not active or not logged"
+  },
+  "health_envelope": {
+    "overall_state": "NOMINAL",
+    "min_margin": 0.4325,
+    "limiting_margin": "tracking",
+    "margins": {
+      "propulsion": {
+        "margin": 0.9966,
+        "confidence": 1.0,
+        "reason_code": "propulsion.motor_imbalance"
+      },
+      "estimator": {
+        "margin": 0.971,
+        "confidence": 1.0,
+        "reason_code": "estimator.ekf_test_ratio"
+      },
+      "vibration": {
+        "margin": 0.9994,
+        "confidence": 1.0,
+        "reason_code": "vibration.accel_p95"
+      },
+      "power": {
+        "margin": 0.6563,
+        "confidence": 1.0,
+        "reason_code": "power.min_cell_v"
+      },
+      "tracking": {
+        "margin": 0.4325,
+        "confidence": 1.0,
+        "reason_code": "tracking.pos_err_p95"
+      }
+    }
+  },
+  "baseline_deltas": {},
+  "checks": [
+    {
+      "id": "offboard_stall",
+      "label": "Offboard / COM_OF_LOSS_T stream",
+      "status": "pass",
+      "measured": "10.00 Hz",
+      "threshold": ">= 2.50 Hz & 0 stalls",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "vio_latency",
+      "label": "VIO latency & interface",
+      "status": "skip",
+      "measured": "n/a",
+      "threshold": "<= 100.0 ms, dropouts <= 0",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "tracking_regression",
+      "label": "Setpoint tracking & feasibility",
+      "status": "pass",
+      "measured": "pos_err_p95=1.135 m, violations=0",
+      "threshold": "violations <= 0",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "px4_events",
+      "label": "PX4-reported events",
+      "status": "pass",
+      "measured": "none",
+      "threshold": "0 events",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "control_shortfall",
+      "label": "Time the motors could not deliver the command",
+      "status": "skip",
+      "measured": "0.0 s",
+      "threshold": "no limit set",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "mission",
+      "label": "Mission did what it had to",
+      "status": "skip",
+      "measured": "not checked",
+      "threshold": "not stated, use --mission",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "clock_sync",
+      "label": "Companion clock sync",
+      "status": "pass",
+      "measured": "timesync_status (+/-24.0 ms)",
+      "threshold": "best-effort",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "coverage",
+      "label": "Topic coverage completeness",
+      "status": "pass",
+      "measured": "complete",
+      "threshold": "warn on gaps",
+      "baseline_delta": null,
+      "reasons": []
+    },
+    {
+      "id": "vehicle_health",
+      "label": "Vehicle health (sensors, estimator, power)",
+      "status": "not_evaluated",
+      "measured": "not checked by local gate",
+      "threshold": "use fa analyze for full diagnostics",
+      "baseline_delta": null,
+      "reasons": []
+    }
+  ],
+  "mission": [],
+  "check_outcomes": [
+    {
+      "check": "offboard.stream",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "offboard.companion",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "offboard.entry",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "offboard.setpoints_usable",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "offboard.setpoint_steps",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "offboard.exit",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 1
+    },
+    {
+      "check": "offboard.active_outside_offboard",
+      "group": "offboard_setpoint_health",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "tracking.feasible",
+      "group": "setpoint_tracking",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "tracking.followed",
+      "group": "setpoint_tracking",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "vision.stream",
+      "group": "vio_ekf_interface",
+      "outcome": "not_applicable",
+      "missing": [],
+      "reason": "the vehicle used no external vision",
+      "finding_count": 0
+    },
+    {
+      "check": "vision.timing",
+      "group": "vio_ekf_interface",
+      "outcome": "not_applicable",
+      "missing": [],
+      "reason": "the vehicle used no external vision",
+      "finding_count": 0
+    },
+    {
+      "check": "vision.frame",
+      "group": "vio_ekf_interface",
+      "outcome": "not_applicable",
+      "missing": [],
+      "reason": "the vehicle used no external vision",
+      "finding_count": 0
+    },
+    {
+      "check": "vision.fused",
+      "group": "vio_ekf_interface",
+      "outcome": "not_applicable",
+      "missing": [],
+      "reason": "the vehicle used no external vision",
+      "finding_count": 0
+    },
+    {
+      "check": "crash.attitude_failure",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "crash.freefall",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "navigation.inflight_failsafe",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "navigation.geofence_violation",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "navigation.mission_failure",
+      "group": "px4_events",
+      "outcome": "not_exercised",
+      "missing": [],
+      "reason": "no mission was flown",
+      "finding_count": 0
+    },
+    {
+      "check": "propulsion.motor_failure",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    },
+    {
+      "check": "propulsion.control_shortfall",
+      "group": "px4_events",
+      "outcome": "evaluated",
+      "missing": [],
+      "reason": "",
+      "finding_count": 0
+    }
+  ],
+  "violations": [],
+  "findings": [
+    {
+      "id": "offboard.exit_cause",
+      "analyzer": "offboard_setpoint_health",
+      "t_start_s": 35.152,
+      "t_end_s": 35.152,
+      "summary": "Offboard was ended by command, switching to auto_land.",
+      "evidence": [
+        {
+          "topic": "vehicle_status",
+          "t_s": 35.152
+        },
+        {
+          "topic": "failsafe_flags",
+          "t_s": 35.152
+        },
+        {
+          "topic": "vehicle_command",
+          "t_s": 35.152
+        }
+      ],
+      "tier": 2,
+      "coverage": {
+        "required": [],
+        "not_logged": [],
+        "incomplete": []
+      },
+      "sync": {
+        "method": "timesync_status",
+        "offset_us": 1796609913601618,
+        "uncertainty_ms": 24.0,
+        "matched": 41,
+        "drift_ppm": 8341.719,
+        "source_protocol": "mavlink",
+        "clock_domain": "companion_wall_px4_boot"
+      },
+      "details": {
+        "exit_cause": "command",
+        "to_mode": "auto_land",
+        "offboard_signal_lost": false,
+        "episodes": [
+          {
+            "start_timestamp_us": 40076000,
+            "end_timestamp_us": 40076001
+          }
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "evaluated": [
+      "offboard_setpoint_health",
+      "setpoint_tracking",
+      "px4_vehicle_health"
+    ],
+    "not_logged": [],
+    "not_applicable": [
+      "vio_ekf_interface"
+    ],
+    "sync": {
+      "method": "timesync_status",
+      "offset_us": 1796609913601618,
+      "uncertainty_ms": 24.0,
+      "matched": 41,
+      "drift_ppm": 8341.719,
+      "source_protocol": "mavlink",
+      "clock_domain": "companion_wall_px4_boot"
+    },
+    "px4_events_evaluated": [
+      "crash.attitude_failure",
+      "crash.freefall",
+      "navigation.inflight_failsafe",
+      "navigation.geofence_violation",
+      "propulsion.motor_failure",
+      "propulsion.control_shortfall",
+      "offboard.entry",
+      "offboard.exit"
+    ],
+    "px4_events_not_logged": [],
+    "px4_events_errors": []
+  },
+  "thresholds": {
+    "fail_on_events": true,
+    "ignore_events": [],
+    "min_offboard_rate_hz": 2.5,
+    "max_vio_latency_ms": 100.0,
+    "max_vio_dropouts": 0,
+    "max_pos_err_p95_m": null,
+    "max_feasibility_violations": 0,
+    "max_control_shortfall_s": null,
+    "max_control_shortfall_regression_s": null,
+    "max_vio_latency_regression_ms": 25.0,
+    "max_pos_err_regression_m": 0.25,
+    "max_offboard_rate_drop_pct": 25.0,
+    "require_sync": false,
+    "max_sync_uncertainty_ms": 50.0,
+    "fail_on_not_evaluated": false,
+    "min_health_margin": null,
+    "max_margin_drop": null
+  }
+}
